@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compras</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Host+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f2f1ec}
+a{color:#1c7043}a:hover{color:#0f4233}
+button,input,select{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f3df5;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:14px 12px;border-bottom:1px solid #d3d4cc;text-align:left;font-weight:400}
+.t thead th{font-size:14px;color:#4f5553}
+x-se{display:contents}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tela">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #f2f1ec; color: #101413; font-family: 'Figtree', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<aside style="flex: 1 1 220px; box-sizing: border-box; background: #0f4233; color: #f2f1ec; padding: 28px 16px; display: flex; flex-direction: column; gap: 28px"><div style="padding: 0 14px"><span style="display: inline-flex; align-items: center; gap: 8px; color: #f2f1ec"><svg aria-hidden="true" viewBox="0 0 89 89" style="width: 30px; height: 30px; display: block"><path fill="#f2f1ec" fill-rule="evenodd" d="M22 0H45A44.500 44.500 0 0 1 84 66C82 42 68 25 48 25H34V33H22V56H34V67H48C54 74 62 78 72 79A44.500 44.500 0 0 1 45 89H22V78H11V67H0V22H11V11H22ZM55 10V21H66V10Z"></path></svg><span style="font-family: 'Host Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: 28px; line-height: 1">codara</span></span></div><nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px"><a href="painel.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 500; color: #f2f1ec">Painel</a><a href="compras.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #c5f33b; color: #101413">Compras</a><a href="lotes.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 500; color: #f2f1ec">Lotes</a><a href="fornecedores.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 500; color: #f2f1ec">Fornecedores</a></nav><div style="margin-top: auto; padding: 0 14px; font-size: 14px"><div style="font-weight: 600">Sorveteria do piloto</div><div style="color: #c5f33b">Dados de exemplo</div></div></aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 3.5vw, 48px) 48px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center"><div><h1 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: 36px; line-height: 1.1">Compras</h1><p style="margin: 6px 0 0; color: #4f5553">Cada entrega registrada aqui vira a origem de um lote.</p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start"><section style="flex: 999 1 480px; min-width: 0"><h2 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: 22px; line-height: 1.2">Dezembro de 2026</h2><div style="overflow-x: auto; margin-top: 8px"><table class="t" style="width: 100%; min-width: 560px"><thead><tr><th scope="col" style="width: 13%; text-align: left">Data</th><th scope="col" style="width: 30%; text-align: left">Fornecedor</th><th scope="col" style="width: 22%; text-align: left">Matéria-prima</th><th scope="col" style="width: 17%; text-align: right">Quantidade</th><th scope="col" style="width: 18%; text-align: left">Lote</th></tr></thead>
+<tbody><tr data-para="c" data-lista="{{ linhas }}"><td>{{ c.data }}</td><th scope="row" style="font-weight: 600">{{ c.quem }}</th><td>{{ c.oque }}</td><td style="text-align: right">{{ c.qtd }}</td><td><x-se valor="{{ c.lote }}">{{ c.lote }}</x-se><x-se valor="{{ c.semLote }}"><a href="novo-lote.html" style="display: inline-block; padding: 4px 0; font-weight: 600">Criar lote</a></x-se></td></tr></tbody></table></div></section>
+<form onSubmit="{{ salvar }}" style="flex: 1 1 280px; box-sizing: border-box; background: #dde7cf; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 18px"><h2 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: 22px; line-height: 1.2">Registrar compra</h2>
+<div style="display: flex; flex-direction: column; gap: 6px; "><label for="quem" style="font-weight: 600; font-size: 15px">Fornecedor</label><select id="quem" value="{{ quem }}" onChange="{{ setQuem }}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1.5px solid #7b817c; border-radius: 8px; background: #fff; padding: 0 12px; font-size: 16px; color: #101413"><option>Ana Lima</option><option>Cooperativa Rio Envira</option><option>João Nunes</option><option>Rita Moura</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px; "><label for="tipo" style="font-weight: 600; font-size: 15px">Tipo de matéria-prima</label><select id="tipo" value="{{ tipo }}" onChange="{{ setTipo }}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1.5px solid #7b817c; border-radius: 8px; background: #fff; padding: 0 12px; font-size: 16px; color: #101413"><option>Polpa</option><option>Semente</option><option>Casca</option><option>Couro</option><option>Castanha</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px; "><label for="oque" style="font-weight: 600; font-size: 15px">{{ rotulo }}</label><input id="oque" type="text" value="{{ oque }}" onChange="{{ setOque }}" placeholder="{{ dica }}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1.5px solid #7b817c; border-radius: 8px; background: #fff; padding: 0 12px; font-size: 16px; color: #101413"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; "><label for="qtd" style="font-weight: 600; font-size: 15px">Quantidade em {{ unidade }}</label><input id="qtd" type="number" min="1" value="{{ qtd }}" onChange="{{ setQtd }}" style="box-sizing: border-box; width: 100%; height: 48px; border: 1.5px solid #7b817c; border-radius: 8px; background: #fff; padding: 0 12px; font-size: 16px; color: #101413"></div>
+<button type="submit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border: 0; border-radius: 8px; background: #0f4233; color: #f2f1ec; font-weight: 600; text-decoration: none; cursor: pointer">Salvar compra</button><p aria-live="polite" style="margin: 0; min-height: 22px; font-size: 15px">{{ aviso }}</p></form></div>
+</main></div>
+</template>
+<script src="tela.js"></script>
+<script>
+class Pagina extends Tela {
+state = { quem: 'Ana Lima', tipo: 'Polpa', oque: '', qtd: '', aviso: '', linhas: [
+{ data: '16 dez', quem: 'Ana Lima', oque: 'Cupuaçu', qtd: '50 kg', lote: '' },
+{ data: '15 dez', quem: 'Rita Moura', oque: 'Graviola', qtd: '60 kg', lote: '' },
+{ data: '11 dez', quem: 'Ana Lima', oque: 'Cupuaçu', qtd: '90 kg', lote: 'SC-0415' },
+{ data: '9 dez', quem: 'João Nunes', oque: 'Cajá', qtd: '80 kg', lote: 'SC-0414' },
+{ data: '4 dez', quem: 'Cooperativa Rio Envira', oque: 'Açaí', qtd: '200 kg', lote: 'SC-0413' },
+{ data: '2 dez', quem: 'Ana Lima', oque: 'Cupuaçu', qtd: '120 kg', lote: 'SC-0412' }] };
+
+renderVals() {
+const s = this.state;
+const cfg = { Polpa: ['Qual fruta', 'Cupuaçu', 'kg'], Semente: ['Qual semente', 'Cacau', 'kg'], Casca: ['Qual casca', 'Jatobá', 'kg'], Couro: ['Tipo de couro', 'Bovino', 'peças'], Castanha: ['Tipo de castanha', 'Castanha-do-brasil', 'kg'] }[s.tipo];
+const set = (k) => (e) => this.setState({ [k]: e.target.value, aviso: '' });
+return {
+quem: s.quem, tipo: s.tipo, oque: s.oque, qtd: s.qtd, aviso: s.aviso, rotulo: cfg[0], dica: 'Ex.: ' + cfg[1], unidade: cfg[2],
+setQuem: set('quem'), setTipo: set('tipo'), setOque: set('oque'), setQtd: set('qtd'),
+linhas: s.linhas.map((l) => ({ ...l, semLote: !l.lote })),
+salvar: (e) => { e.preventDefault();
+if (!s.oque.trim() || !(Number(s.qtd) > 0)) { this.setState({ aviso: 'Preencha o item e a quantidade.' }); return; }
+this.setState({ linhas: [{ data: '16 dez', quem: s.quem, oque: s.oque.trim(), qtd: s.qtd + ' ' + cfg[2], lote: '' }, ...s.linhas], oque: '', qtd: '', aviso: 'Compra salva. Agora ela pode virar um lote.' }); }
+};
+}
+}
+Tela.iniciar(Pagina);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codara: protótipo de rastreabilidade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Host+Grotesk:wght@500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f1ec;color:#101413;font:16px/1.45 Figtree,system-ui,sans-serif}
+header{background:#0f4233;color:#f2f1ec}
+.w{max-width:1040px;margin:0 auto;padding:32px 20px}
+h1,h2{font-family:'Host Grotesk',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,48px);margin-top:28px;max-width:16ch}h2{font-size:24px}
+header p{font-size:18px;max-width:52ch;margin:14px 0 0}header .n{color:#c5f33b;font-size:16px}
+ul{list-style:none;margin:16px 0 40px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+li a{display:block;background:#dde7cf;border-radius:8px;padding:18px;color:#101413;text-decoration:none;height:100%}li a:hover{background:#c5f33b}
+a:focus-visible{outline:3px solid #1f3df5;outline-offset:2px}
+strong{display:block;font-weight:600;font-size:18px}li span{color:#3f4643}
+</style>
+</head>
+<body>
+<header><div class="w"><span style="display: inline-flex; align-items: center; gap: 8px; color: #f2f1ec"><svg aria-hidden="true" viewBox="0 0 89 89" style="width: 34px; height: 34px; display: block"><path fill="#f2f1ec" fill-rule="evenodd" d="M22 0H45A44.500 44.500 0 0 1 84 66C82 42 68 25 48 25H34V33H22V56H34V67H48C54 74 62 78 72 79A44.500 44.500 0 0 1 45 89H22V78H11V67H0V22H11V11H22ZM55 10V21H66V10Z"></path></svg><span style="font-family: 'Host Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: 32px; line-height: 1">codara</span></span><h1>Rastreabilidade para produtos da Amazônia</h1><p>Um QR code na embalagem mostra de onde veio o produto e quem produziu.</p><p class="n">Protótipo do piloto Feito no Acre, com dados de exemplo</p></div></header>
+<main class="w"><h2>O que o consumidor vê</h2><ul><li><a href="origem-sorvete.html"><strong>Sorvete</strong><span>Origem do sorvete de cupuaçu</span></a></li><li><a href="origem-calcado.html"><strong>Calçado</strong><span>Origem da bota de couro</span></a></li><li><a href="origem-castanha.html"><strong>Castanha</strong><span>Origem da castanha-do-brasil</span></a></li><li><a href="produtora.html"><strong>Quem produziu</strong><span>Página da produtora</span></a></li><li><a href="consultar-lote.html"><strong>Consultar lote</strong><span>Busca pelo código da etiqueta</span></a></li></ul><h2>O que a empresa usa</h2><ul><li><a href="painel.html"><strong>Painel</strong><span>Resumo do mês</span></a></li><li><a href="compras.html"><strong>Compras</strong><span>Registro de matéria-prima</span></a></li><li><a href="novo-lote.html"><strong>Novo lote</strong><span>Com prévia da página pública</span></a></li><li><a href="etiqueta.html"><strong>Etiqueta</strong><span>QR code para imprimir</span></a></li><li><a href="lotes.html"><strong>Lotes</strong><span>Lista com filtro por situação</span></a></li><li><a href="fornecedores.html"><strong>Fornecedores</strong><span>Autorização para mostrar o nome</span></a></li></ul></main>
+</body>
+</html>
