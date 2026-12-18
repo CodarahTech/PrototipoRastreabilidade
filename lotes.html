@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Host+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f2f1ec}
+a{color:#1c7043}a:hover{color:#0f4233}
+button,input,select{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f3df5;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:14px 12px;border-bottom:1px solid #d3d4cc;text-align:left;font-weight:400}
+.t thead th{font-size:14px;color:#4f5553}
+x-se{display:contents}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tela">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #f2f1ec; color: #101413; font-family: 'Figtree', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<aside style="flex: 1 1 220px; box-sizing: border-box; background: #0f4233; color: #f2f1ec; padding: 28px 16px; display: flex; flex-direction: column; gap: 28px"><div style="padding: 0 14px"><span style="display: inline-flex; align-items: center; gap: 8px; color: #f2f1ec"><svg aria-hidden="true" viewBox="0 0 89 89" style="width: 30px; height: 30px; display: block"><path fill="#f2f1ec" fill-rule="evenodd" d="M22 0H45A44.500 44.500 0 0 1 84 66C82 42 68 25 48 25H34V33H22V56H34V67H48C54 74 62 78 72 79A44.500 44.500 0 0 1 45 89H22V78H11V67H0V22H11V11H22ZM55 10V21H66V10Z"></path></svg><span style="font-family: 'Host Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: 28px; line-height: 1">codara</span></span></div><nav aria-label="Principal" style="display: flex; flex-direction: column; gap: 4px"><a href="painel.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 500; color: #f2f1ec">Painel</a><a href="compras.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 500; color: #f2f1ec">Compras</a><a href="lotes.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #c5f33b; color: #101413">Lotes</a><a href="fornecedores.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 500; color: #f2f1ec">Fornecedores</a></nav><div style="margin-top: auto; padding: 0 14px; font-size: 14px"><div style="font-weight: 600">Sorveteria do piloto</div><div style="color: #c5f33b">Dados de exemplo</div></div></aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px clamp(16px, 3.5vw, 48px) 48px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center"><div><h1 style="margin: 0; font-family: 'Host Grotesk', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: 36px; line-height: 1.1">Lotes</h1><p style="margin: 6px 0 0; color: #4f5553">Cada lote tem um QR code e uma página com a origem.</p></div><a href="novo-lote.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border: 0; border-radius: 8px; background: #0f4233; color: #f2f1ec; font-weight: 600; text-decoration: none; cursor: pointer">Criar lote</a></div>
+<section style="display: flex; flex-direction: column; gap: 12px"><div role="group" aria-label="Filtrar por situação" style="display: flex; flex-wrap: wrap; gap: 8px"><button data-para="f" data-lista="{{ filtros }}" type="button" aria-pressed="{{ f.sel }}" onClick="{{ f.pegar }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: {{ f.fundo }}; color: {{ f.cor }}; font-weight: 600; cursor: pointer">{{ f.nome }}</button></div>
+<div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 760px"><thead><tr><th scope="col" style="width: 13%; text-align: left">Lote</th><th scope="col" style="width: 23%; text-align: left">Produto</th><th scope="col" style="width: 23%; text-align: left">Fornecedor</th><th scope="col" style="width: 13%; text-align: left">Produção</th><th scope="col" style="width: 9%; text-align: right">Potes</th><th scope="col" style="width: 19%; text-align: left">Situação</th></tr></thead>
+<tbody><tr data-para="l" data-lista="{{ lotes }}"><th scope="row" style="font-weight: 600">{{ l.id }}</th><td>{{ l.produto }}<x-se valor="{{ l.pagina }}"><br><a href="origem-sorvete.html" style="font-size: 15px; font-weight: 600">Ver página</a></x-se></td><td>{{ l.quem }}</td><td>{{ l.data }}</td><td style="text-align: right">{{ l.potes }}</td><td><span style="display: inline-block; padding: 4px 10px; border-radius: 6px; background: {{ l.fundo }}; font-size: 15px">{{ l.sit }}</span></td></tr></tbody></table></div></section>
+</main></div>
+</template>
+<script src="tela.js"></script>
+<script>
+class Pagina extends Tela {
+state = { f: 'Todos' };
+
+renderVals() {
+const cor = { 'Em produção': '#c5f33b', 'Na loja': '#dde7cf', 'Esgotado': '#e3e3dd' };
+const ls = [['SC-0415', 'Sorvete de cupuaçu', 'Ana Lima', '15 dez', '720', 'Em produção'], ['SC-0414', 'Sorvete de cajá', 'João Nunes', '11 dez', '640', 'Na loja'], ['SC-0413', 'Sorvete de açaí', 'Cooperativa Rio Envira', '7 dez', '1.600', 'Na loja'], ['SC-0412', 'Sorvete de cupuaçu', 'Ana Lima', '4 dez', '960', 'Na loja'], ['SC-0411', 'Sorvete de graviola', 'Rita Moura', '18 nov', '480', 'Esgotado'], ['SC-0410', 'Sorvete de cajá', 'João Nunes', '12 nov', '560', 'Esgotado']];
+const f = this.state.f;
+return {
+filtros: ['Todos', 'Em produção', 'Na loja', 'Esgotado'].map((nome) => ({ nome, sel: nome === f, fundo: nome === f ? '#0f4233' : '#ffffff', cor: nome === f ? '#f2f1ec' : '#101413', pegar: () => this.setState({ f: nome }) })),
+lotes: ls.filter((l) => f === 'Todos' || l[5] === f).map((l) => ({ id: l[0], produto: l[1], quem: l[2], data: l[3], potes: l[4], sit: l[5], fundo: cor[l[5]], pagina: l[0] === 'SC-0412' }))
+};
+}
+}
+Tela.iniciar(Pagina);
+</script>
+</body>
+</html>
